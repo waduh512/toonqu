@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Galeri Animasi ToonQu</title>
+    <meta name="description" content="Galeri 4 video animasi ToonQu: kisah nyata yang aneh — penemu microwave, penjual Menara Eiffel, pria yang disambar petir 7 kali, dan siaran radio yang bikin satu negara panik." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      :root{
+        --bg:#FFF7E8; --bg-soft:#FFEFCB; --card:#FFFFFF; --ink:#2B2015; --ink-soft:#6B5844;
+        --line:#EBD9B8; --yellow:#FFC531; --yellow-deep:#F5A800; --orange:#E85D1F;
+        --stage:#241A10; --stage-2:#332619; --stage-ink:#FBEFD8; --stage-soft:#CBB593;
+        --c-micro:#B45309; --c-eiffel:#1D6FA5; --c-petir:#7C4DBE; --c-radio:#C2410C;
+        --shadow:0 10px 30px rgba(90,58,10,.14);
+        --radius:20px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#1B140D; --bg-soft:#2A2013; --card:#2A211A; --ink:#F7ECD9; --ink-soft:#C9B394;
+          --line:#453723; --shadow:0 10px 30px rgba(0,0,0,.45);
+          --stage:#120D08; --stage-2:#1E150D;
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+      body{margin:0; background:var(--bg); color:var(--ink); font-family:"Nunito",system-ui,sans-serif; font-size:17px; line-height:1.6;}
+      h1,h2,h3,.display{font-family:"Baloo 2","Nunito",sans-serif; line-height:1.12; margin:0}
+      img{display:block; max-width:100%}
+      a{color:var(--orange)}
+      .wrap{max-width:1160px; margin:0 auto; padding:0 20px}
+      section{padding:56px 0}
+
+      /* ---------- HERO ---------- */
+      .hero{padding:44px 0 30px; background:
+        radial-gradient(560px 300px at 88% -40px, rgba(255,197,49,.35), transparent 70%),
+        linear-gradient(var(--bg-soft), var(--bg));}
+      .hero-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:36px; align-items:center}
+      .hero-badge{display:inline-flex; align-items:center; gap:8px; background:var(--ink); color:var(--bg);
+        font-weight:800; font-size:.82rem; letter-spacing:.04em; padding:7px 14px; border-radius:999px; text-transform:uppercase}
+      .hero-badge .dot{width:9px;height:9px;border-radius:50%;background:var(--yellow)}
+      .hero h1{font-size:clamp(2.3rem,5.4vw,3.9rem); font-weight:800; margin:18px 0 14px; letter-spacing:-.01em}
+      .hero h1 mark{background:linear-gradient(transparent 62%, var(--yellow) 62%); color:inherit; padding:0 2px}
+      .hero p.lead{font-size:1.13rem; color:var(--ink-soft); max-width:34rem; margin:0 0 22px}
+      .hero-cta{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:26px}
+      .btn{display:inline-flex; align-items:center; gap:9px; border:0; cursor:pointer; text-decoration:none;
+        font-family:"Baloo 2",sans-serif; font-weight:700; font-size:1.02rem; padding:12px 22px; border-radius:14px; min-height:48px}
+      .btn-primary{background:var(--orange); color:#fff; box-shadow:0 6px 0 #A63E0F}
+      .btn-primary:active{transform:translateY(3px); box-shadow:0 3px 0 #A63E0F}
+      .btn-ghost{background:transparent; color:var(--ink); border:2px solid var(--ink)}
+      .stats{display:flex; flex-wrap:wrap; gap:10px}
+      .stat{background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:10px 16px; box-shadow:var(--shadow)}
+      .stat b{font-family:"Baloo 2",sans-serif; font-size:1.25rem; display:block; line-height:1.1}
+      .stat span{font-size:.82rem; color:var(--ink-soft); font-weight:700}
+      .hero-art{position:relative; display:flex; justify-content:center; align-items:center}
+      .hero-art img{flex:none; height:auto; align-self:center}
+      .hero-art .blob{position:absolute; inset:auto; width:min(92%,420px); aspect-ratio:1; background:var(--yellow);
+        border-radius:46% 54% 52% 48%/48% 46% 54% 52%; top:50%; left:50%; transform:translate(-50%,-50%)}
+      .hero-art img{position:relative; width:min(88%,400px); aspect-ratio:1; object-fit:cover; border-radius:50%;
+        border:6px solid var(--card); box-shadow:var(--shadow)}
+
+      /* ---------- THEATER ---------- */
+      .stage-sec{background:var(--stage); color:var(--stage-ink); border-radius:34px; margin:10px auto 0; max-width:1200px; padding:44px 0 50px}
+      .stage-sec .wrap{max-width:1120px}
+      .sec-head{display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:14px; margin-bottom:26px}
+      .sec-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem); font-weight:800}
+      .sec-head p{margin:6px 0 0; color:var(--stage-soft); max-width:36rem}
+      .stage-sec .sec-head p{color:var(--stage-soft)}
+      .theater{display:grid; grid-template-columns:340px 1fr; gap:30px; align-items:start}
+      .player-shell{background:#000; border-radius:22px; overflow:hidden; box-shadow:0 18px 44px rgba(0,0,0,.5); border:1px solid rgba(255,255,255,.08)}
+      .player-shell video{width:100%; aspect-ratio:9/16; max-height:72vh; display:block; background:#000}
+      .now{min-width:0}
+      .now .num{font-family:"Baloo 2",sans-serif; font-weight:800; color:var(--yellow); letter-spacing:.14em; font-size:.85rem; text-transform:uppercase}
+      .now h3{font-size:clamp(1.5rem,3vw,2.1rem); font-weight:800; margin:8px 0 10px}
+      .now p{color:var(--stage-ink); opacity:.92; margin:0 0 16px; max-width:38rem}
+      .chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px}
+      .chip{border:1.5px solid rgba(251,239,216,.35); color:var(--stage-ink); border-radius:999px; padding:5px 13px; font-size:.85rem; font-weight:700}
+      .chip.solid{background:var(--yellow); border-color:var(--yellow); color:#241A10}
+      .question{background:var(--stage-2); border-radius:16px; padding:16px 18px; margin-bottom:22px; max-width:38rem}
+      .question b{display:block; font-family:"Baloo 2",sans-serif; font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; color:var(--yellow); margin-bottom:5px}
+      .question p{margin:0; font-size:1.02rem}
+      .playlist{display:grid; gap:10px}
+      .pl-label{font-family:"Baloo 2",sans-serif; font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.82rem; color:var(--stage-soft); margin-bottom:2px}
+      .pl-item{display:flex; align-items:center; gap:14px; width:100%; text-align:left; cursor:pointer;
+        background:var(--stage-2); color:var(--stage-ink); border:2px solid transparent; border-radius:16px; padding:10px 14px 10px 10px; min-height:64px;
+        font-family:inherit; transition:border-color .15s, transform .15s}
+      .pl-item:hover{transform:translateX(3px)}
+      .pl-item.active{border-color:var(--yellow)}
+      .pl-item img{width:46px; height:64px; object-fit:cover; border-radius:9px; flex:none}
+      .pl-item .t{flex:1; min-width:0}
+      .pl-item .t b{display:block; font-family:"Baloo 2",sans-serif; font-size:1rem; line-height:1.25}
+      .pl-item .t span{font-size:.83rem; color:var(--stage-soft); font-weight:700}
+      .pl-item .dur{font-family:"Baloo 2",sans-serif; font-weight:700; background:rgba(0,0,0,.35); padding:4px 10px; border-radius:8px; font-size:.88rem; flex:none}
+      .pl-item .play-ic{flex:none; width:34px; height:34px; border-radius:50%; background:var(--yellow); color:#241A10; display:grid; place-items:center; font-size:.8rem}
+      .pl-item.active .play-ic{background:var(--orange); color:#fff}
+      .video-fallback{display:none; background:var(--stage-2); border-radius:14px; padding:14px 18px; margin-top:14px; color:var(--stage-ink)}
+
+      /* ---------- GALLERY ---------- */
+      .cards{display:grid; grid-template-columns:repeat(2,1fr); gap:26px}
+      .vcard{background:var(--card); border:1.5px solid var(--line); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column}
+      .vcard-top{display:grid; grid-template-columns:168px 1fr; gap:0}
+      .cover{position:relative; aspect-ratio:9/16; max-height:300px; width:100%}
+      .cover img{width:100%; height:100%; object-fit:cover}
+      .cover .dur{position:absolute; right:8px; bottom:8px; background:rgba(20,12,4,.82); color:#FFE9B0; font-family:"Baloo 2",sans-serif;
+        font-weight:700; font-size:.82rem; padding:3px 9px; border-radius:7px}
+      .cover .no{position:absolute; left:8px; top:8px; background:var(--yellow); color:#241A10; font-family:"Baloo 2",sans-serif;
+        font-weight:800; font-size:.82rem; padding:3px 10px; border-radius:7px}
+      .vcard-body{padding:20px 22px 22px; display:flex; flex-direction:column; gap:10px; flex:1}
+      .vcard-body h3{font-size:1.32rem; font-weight:800}
+      .meta{display:flex; flex-wrap:wrap; gap:7px}
+      .meta span{font-size:.8rem; font-weight:800; padding:4px 11px; border-radius:999px; background:var(--bg-soft); color:var(--ink-soft); border:1px solid var(--line)}
+      .meta span.hl{color:#241A10}
+      .vcard-body p{margin:0; color:var(--ink-soft)}
+      .facts{margin:2px 0 0; padding:0; list-style:none; display:grid; gap:7px}
+      .facts li{padding-left:26px; position:relative; font-size:.96rem}
+      .facts li::before{content:""; position:absolute; left:2px; top:.42em; width:11px; height:11px; border-radius:3px; background:var(--yellow); transform:rotate(45deg)}
+      .vcard .qbox{margin-top:auto; background:var(--bg-soft); border-radius:13px; padding:12px 15px; font-size:.95rem}
+      .vcard .qbox b{font-family:"Baloo 2",sans-serif; font-size:.78rem; letter-spacing:.07em; text-transform:uppercase; display:block; margin-bottom:3px; color:var(--ink-soft)}
+      .vcard .qbox p{margin:0; color:var(--ink)}
+      .watch-btn{margin-top:14px; align-self:flex-start; background:var(--ink); color:var(--bg); border:0; cursor:pointer;
+        font-family:"Baloo 2",sans-serif; font-weight:700; font-size:.98rem; padding:11px 20px; border-radius:12px; min-height:46px; display:inline-flex; gap:8px; align-items:center}
+      .watch-btn:hover{background:var(--orange); color:#fff}
+      .bar{height:6px; flex:none}
+      .bar.micro{background:var(--c-micro)} .bar.eiffel{background:var(--c-eiffel)} .bar.petir{background:var(--c-petir)} .bar.radio{background:var(--c-radio)}
+      .meta span.hl.micro{background:#FDE8C8}.meta span.hl.eiffel{background:#D8EDF9}.meta span.hl.petir{background:#E9DFFA}.meta span.hl.radio{background:#FDE3D3}
+      @media (prefers-color-scheme: dark){ .meta span.hl.micro,.meta span.hl.eiffel,.meta span.hl.petir,.meta span.hl.radio{background:var(--bg-soft)} }
+
+      /* ---------- TIMELINE PETIR ---------- */
+      .timeline-sec{padding-top:6px}
+      .tl-card{background:var(--card); border:1.5px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:26px}
+      .tl-card h3{font-size:1.4rem; font-weight:800; margin-bottom:4px}
+      .tl-card>p{color:var(--ink-soft); margin:0 0 20px; max-width:44rem}
+      .tl{display:grid; grid-template-columns:repeat(7,1fr); gap:0; position:relative; margin:8px 0 4px}
+      .tl::before{content:""; position:absolute; left:0; right:0; top:21px; height:4px; background:var(--line); border-radius:2px}
+      .tl-step{position:relative; padding:0 6px; text-align:center}
+      .tl-step .ball{width:44px; height:44px; margin:0 auto 10px; border-radius:50%; background:var(--yellow); border:3px solid var(--card);
+        display:grid; place-items:center; font-family:"Baloo 2",sans-serif; font-weight:800; color:#241A10; position:relative; z-index:1; box-shadow:0 3px 8px rgba(90,58,10,.25)}
+      .tl-step b{display:block; font-family:"Baloo 2",sans-serif; font-size:1.02rem}
+      .tl-step span{font-size:.8rem; color:var(--ink-soft); display:block; line-height:1.4}
+      .tl-end{margin-top:20px; background:var(--bg-soft); border-radius:13px; padding:14px 18px; font-size:.98rem}
+      .tl-end b{font-family:"Baloo 2",sans-serif}
+
+      /* ---------- ABOUT ---------- */
+      .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:26px; align-items:stretch}
+      .about-card{background:var(--card); border:1.5px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:26px}
+      .about-card h3{font-size:1.35rem; font-weight:800; margin-bottom:10px}
+      .about-card p{color:var(--ink-soft); margin:0 0 12px}
+      .about-card p:last-child{margin-bottom:0}
+      .aud{display:grid; gap:12px}
+      .aud-row{display:grid; grid-template-columns:110px 1fr 52px; align-items:center; gap:12px; font-size:.92rem; font-weight:700}
+      .aud-row .track{height:12px; background:var(--bg-soft); border-radius:6px; overflow:hidden; border:1px solid var(--line)}
+      .aud-row .fill{height:100%; background:var(--yellow-deep); border-radius:6px}
+      .aud-note{font-size:.85rem; color:var(--ink-soft)}
+      footer{padding:34px 0 46px; border-top:1.5px solid var(--line); margin-top:10px}
+      footer .wrap{display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center}
+      footer p{margin:0; color:var(--ink-soft); font-size:.92rem}
+      footer .brand{font-family:"Baloo 2",sans-serif; font-weight:800; font-size:1.15rem; color:var(--ink)}
+
+      @media (max-width:900px){
+        .hero-grid{grid-template-columns:1fr; gap:28px}
+        .hero-art{order:-1}
+        .hero-art img{width:min(62vw,280px)}
+        .hero-art .blob{width:min(70vw,320px)}
+        .theater{grid-template-columns:1fr; gap:22px}
+        .player-shell{max-width:340px; margin:0 auto; width:100%}
+        .cards{grid-template-columns:1fr}
+        .about-grid{grid-template-columns:1fr}
+        .tl{grid-template-columns:1fr; gap:16px}
+        .tl::before{left:21px; right:auto; top:0; bottom:0; width:4px; height:auto}
+        .tl-step{display:grid; grid-template-columns:44px 1fr; gap:14px; text-align:left; align-items:start; padding:0}
+        .tl-step .ball{margin:0}
+        section{padding:42px 0}
+        .stage-sec{border-radius:24px}
+      }
+      @media (max-width:560px){
+        .vcard-top{grid-template-columns:132px 1fr}
+        .cover{max-height:236px}
+        .vcard-body{padding:16px}
+        .aud-row{grid-template-columns:92px 1fr 46px}
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="hero-badge"><span class="dot"></span> Galeri Animasi ToonQu</span>
+          <h1>Kisah nyata yang aneh, diceritakan dengan <mark>kartun</mark>.</h1>
+          <p class="lead">Empat video animasi pendek ToonQu yang sudah jadi — dari permen yang menciptakan microwave sampai siaran radio yang bikin satu negara panik. Semua kisah nyata, semua kedengarannya mustahil.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#tonton">▶ Tonton sekarang</a>
+            <a class="btn btn-ghost" href="#galeri">Lihat 4 videonya</a>
+          </div>
+        </div>
+        <figure class="hero-art" style="margin:0">
+          <div class="blob" aria-hidden="true"></div>
+          <img src="mascot.jpg" alt="Maskot ToonQu: karakter berkacamata bulat memakai kaos kuning bertuliskan Toon, menunjuk ke kamera sambil tertawa" width="800" height="800" />
+        </figure>
+      </div>
+    </header>
+
+    <!-- THEATER -->
+    <div class="stage-sec" id="tonton">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Putar videonya di sini</h2>
+            <p>Pilih judul di daftar putar, videonya langsung diputar di pemutar. Formatnya vertikal, seperti Shorts aslinya.</p>
+          </div>
+        </div>
+        <div class="theater">
+          <div>
+            <div class="player-shell">
+              <video id="player" controls playsinline preload="metadata" poster="poster-microwave.jpg" src="microwave.mp4">
+                Browser kamu tidak mendukung pemutar video.
+              </video>
+            </div>
+            <div class="video-fallback" id="videoFallback" role="status">
+              Videonya gagal dimuat di pemutar ini. Coba pilih ulang judulnya di daftar putar, atau tonton lewat sampul videonya di galeri di bawah.
+            </div>
+          </div>
+          <div class="now">
+            <span class="num" id="nowNum">Video 01 — 1945 • Massachusetts</span>
+            <h3 id="nowTitle">Penemu Microwave Cuma Dibayar $2?!</h3>
+            <p id="nowDesc">Permen di saku Percy Spencer meleleh sendiri di lab radar tahun 1945. Dari situ lahir microwave pertama — tingginya hampir 2 meter, beratnya 340 kilo. Dan Spencer cuma dibayar dua dolar.</p>
+            <div class="chips" id="nowChips">
+              <span class="chip solid">⏱ 0:32</span>
+              <span class="chip">👁 1,3 rb penonton</span>
+              <span class="chip">Tokoh: Percy Spencer</span>
+            </div>
+            <div class="playlist" role="group" aria-label="Daftar putar video ToonQu">
+              <span class="pl-label">Daftar putar — 4 video</span>
+              <button type="button" class="pl-item active" data-video="0" aria-pressed="true">
+                <img src="poster-microwave.jpg" alt="" width="46" height="64" />
+                <span class="t"><b>Penemu Microwave Cuma Dibayar $2?!</b><span>Percy Spencer • 1945</span></span>
+                <span class="dur">0:32</span><span class="play-ic" aria-hidden="true">▶</span>
+              </button>
+              <button type="button" class="pl-item" data-video="1" aria-pressed="false">
+                <img src="poster-eiffel.jpg" alt="" width="46" height="64" />
+                <span class="t"><b>Seorang Pria Menjual Menara Eiffel</b><span>Victor Lustig • 1925</span></span>
+                <span class="dur">1:02</span><span class="play-ic" aria-hidden="true">▶</span>
+              </button>
+              <button type="button" class="pl-item" data-video="2" aria-pressed="false">
+                <img src="poster-petir.jpg" alt="" width="46" height="64" />
+                <span class="t"><b>Pria yang Disambar Petir 7 Kali</b><span>Roy Sullivan • 1942–1977</span></span>
+                <span class="dur">1:04</span><span class="play-ic" aria-hidden="true">▶</span>
+              </button>
+              <button type="button" class="pl-item" data-video="3" aria-pressed="false">
+                <img src="poster-radio.jpg" alt="" width="46" height="64" />
+                <span class="t"><b>Siaran Radio yang Bikin Satu Negara Panik</b><span>Orson Welles • 1938</span></span>
+                <span class="dur">1:02</span><span class="play-ic" aria-hidden="true">▶</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GALLERY -->
+    <section id="galeri">
+      <div class="wrap">
+        <div class="cards">
+
+          <article class="vcard">
+            <div class="bar micro"></div>
+            <div class="vcard-top">
+              <div class="cover">
+                <img src="poster-microwave.jpg" alt="Sampul video microwave: Percy Spencer tersenyum di samping microwave pertama Radarange, dengan teks Penemu Microwave Cuma Dibayar $2?!" loading="lazy" />
+                <span class="no">01</span><span class="dur">0:32</span>
+              </div>
+              <div class="vcard-body">
+                <h3>Penemu Microwave Cuma Dibayar $2?!</h3>
+                <div class="meta"><span class="hl micro">1945 • Massachusetts</span><span>👁 1,3 rb penonton</span></div>
+                <p>Insinyur Percy Spencer sedang menguji magnetron — tabung penggerak radar — ketika permen di sakunya meleleh tanpa api dan tanpa oven. Rasa penasarannya mengubah dapur dunia selamanya.</p>
+                <ul class="facts">
+                  <li>Gelombang magnetron memasak permen dari dalam, tanpa disentuh api.</li>
+                  <li>Uji coba lanjutannya: biji jagung meletup jadi popcorn ke seluruh lab, lalu telur meledak di wajah rekannya.</li>
+                  <li>Microwave pertama bernama Radarange: tingginya hampir 2 meter, beratnya 340 kilo.</li>
+                  <li>Untuk penemuan itu, Spencer hanya dibayar $2.</li>
+                </ul>
+                <button type="button" class="watch-btn" data-watch="0">▶ Putar video ini</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="vcard">
+            <div class="bar eiffel"></div>
+            <div class="vcard-top">
+              <div class="cover">
+                <img src="poster-eiffel.jpg" alt="Sampul video Menara Eiffel: Victor Lustig tersenyum lebar membawa tas uang di depan kereta" loading="lazy" />
+                <span class="no">02</span><span class="dur">1:02</span>
+              </div>
+              <div class="vcard-body">
+                <h3>Seorang Pria Menjual Menara Eiffel</h3>
+                <div class="meta"><span class="hl eiffel">1925 • Paris</span><span>👁 1,2 rb penonton</span></div>
+                <p>Victor Lustig membaca koran yang menyebut Menara Eiffel mungkin lebih murah dibongkar daripada diperbaiki — lalu ia menjualnya ke pedagang besi tua. Padahal menaranya bukan miliknya.</p>
+                <ul class="facts">
+                  <li>Lustig fasih lima bahasa, punya puluhan nama samaran, dan berkali-kali lolos dari penangkapan.</li>
+                  <li>Ia menyamar jadi pejabat pemerintah, mencetak kop surat palsu, dan mengundang lima pedagang besi tua terbesar di Paris ke suite hotel mewah.</li>
+                  <li>Yang ditawarkan: 7.000 ton besi menara, dijual diam-diam ke penawar tertinggi.</li>
+                  <li>Korban terpilih, André Poisson, membayar — lalu terlalu malu untuk lapor polisi. Sebulan kemudian Lustig mencoba menjualnya lagi.</li>
+                </ul>
+                <button type="button" class="watch-btn" data-watch="1">▶ Putar video ini</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="vcard">
+            <div class="bar petir"></div>
+            <div class="vcard-top">
+              <div class="cover">
+                <img src="poster-petir.jpg" alt="Sampul video petir: Roy Sullivan di kaki menara pengawas saat petir menyambar topinya, dengan teks Disambar Petir 7 Kali?!" loading="lazy" />
+                <span class="no">03</span><span class="dur">1:04</span>
+              </div>
+              <div class="vcard-body">
+                <h3>Pria yang Disambar Petir 7 Kali</h3>
+                <div class="meta"><span class="hl petir">1942–1977 • Virginia</span><span>👁 1,0 rb penonton</span></div>
+                <p>Roy Sullivan, penjaga taman nasional di Virginia, disambar petir tujuh kali dalam 35 tahun — di menara, di truk, di halaman rumah, sampai saat memancing — dan selamat semuanya.</p>
+                <ul class="facts">
+                  <li>Sambaran pertama tahun 1942 membakar kakinya dan melubangi sepatunya.</li>
+                  <li>Tahun 1969 petir masuk lewat jendela truk: ia pingsan, alisnya terbakar, truknya berjalan sendiri ke tepi jurang.</li>
+                  <li>Sambaran ketujuh tahun 1977 datang saat ia memancing — setelahnya ia masih sempat mengusir beruang yang mencuri ikannya.</li>
+                  <li>Ia meninggal tahun 1983 di umur 71, bukan karena petir, melainkan karena patah hati.</li>
+                </ul>
+                <button type="button" class="watch-btn" data-watch="2">▶ Putar video ini</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="vcard">
+            <div class="bar radio"></div>
+            <div class="vcard-top">
+              <div class="cover">
+                <img src="poster-radio.jpg" alt="Frame video radio: kapsul Mars jatuh di Grover's Mill dan warga berlarian panik, dari siaran War of the Worlds" loading="lazy" />
+                <span class="no">04</span><span class="dur">1:02</span>
+              </div>
+              <div class="vcard-body">
+                <h3>Siaran Radio yang Bikin Satu Negara Panik</h3>
+                <div class="meta"><span class="hl radio">1938 • Amerika Serikat</span><span>Video ke-4 ToonQu</span></div>
+                <p>Malam 30 Oktober 1938, Orson Welles menyiarkan drama “War of the Worlds” di radio CBS — dikemas seperti berita darurat sungguhan, lengkap dengan laporan jatuhnya benda aneh dari langit di Grover’s Mill, New Jersey.</p>
+                <ul class="facts">
+                  <li>Pendengar yang baru menyalakan radio di tengah siaran tidak mendengar pengumuman bahwa itu cuma drama.</li>
+                  <li>Banyak yang mengira Mars benar-benar menyerang: ada yang keluar rumah, menelepon polisi, ada yang mengungsi.</li>
+                  <li>Besok paginya koran-koran heboh memberitakan kepanikan massal, dan Welles sampai menggelar konferensi pers untuk minta maaf.</li>
+                  <li>Twist-nya: sejarawan masih memperdebatkan seberapa besar paniknya — dan tidak ada kematian yang terbukti terkait siaran itu.</li>
+                </ul>
+                <button type="button" class="watch-btn" data-watch="3">▶ Putar video ini</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE PETIR -->
+    <section class="timeline-sec">
+      <div class="wrap">
+        <div class="tl-card">
+          <h3>⚡ Tujuh sambaran Roy Sullivan</h3>
+          <p>Garis waktu lengkap dari video ketiga — setiap sambaran, tahun, dan tempatnya. Tidak satu pun merenggut nyawanya.</p>
+          <div class="tl">
+            <div class="tl-step"><div class="ball">1</div><div><b>1942</b><span>Menara pengawas terbakar; kaki terbakar, sepatu berlubang</span></div></div>
+            <div class="tl-step"><div class="ball">2</div><div><b>1969</b><span>Masuk lewat jendela truk; alis terbakar, truk meluncur ke tepi jurang</span></div></div>
+            <div class="tl-step"><div class="ball">3</div><div><b>1970</b><span>Di halaman rumah, petir melompat dari trafo listrik ke bahunya</span></div></div>
+            <div class="tl-step"><div class="ball">4</div><div><b>1972</b><span>Di kantor penjaga taman; rambutnya terbakar</span></div></div>
+            <div class="tl-step"><div class="ball">5</div><div><b>1973</b><span>Awan badai seperti mengikutinya; disambar begitu turun dari kendaraan</span></div></div>
+            <div class="tl-step"><div class="ball">6</div><div><b>1976</b><span>Pergelangan kakinya yang kena</span></div></div>
+            <div class="tl-step"><div class="ball">7</div><div><b>1977</b><span>Saat memancing; membakar rambut, dada, dan perut — lalu ia mengusir beruang pencuri ikannya</span></div></div>
+          </div>
+          <div class="tl-end"><b>Akhir cerita:</b> setelah 1977 petir tidak pernah menyambarnya lagi. Roy Sullivan meninggal tahun 1983 di umur 71 tahun — bukan karena petir, tapi karena patah hati. Tujuh kali disambar, tujuh kali selamat; dari patah hati, ia tidak selamat.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section style="padding-top:10px">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Tentang ToonQu</h2>
+          </div>
+        </div>
+        <div class="about-grid" style="grid-template-columns:1fr">
+          <div class="about-card">
+            <h3>Kisah nyata. Fakta aneh. Kartun pendek.</h3>
+            <p>ToonQu adalah channel animasi pendek berbahasa Indonesia yang menceritakan kisah nyata dan fakta sejarah yang aneh, unik, dan jarang diketahui — dengan gaya kartun yang ringan dan menghibur.</p>
+            <p>Tokoh-tokohnya digambar sederhana dengan wajah minimalis di atas latar yang ramai dan hidup, diceritakan narator dalam video vertikal sekitar satu menit. Video baru setiap minggu.</p>
+            <p>Maskotnya — karakter berkacamata bulat berkaos kuning “Toon” — jadi ciri khas yang muncul di tiap animasi, berganti kostum mengikuti zamannya: jas lab untuk Spencer, jas 1920-an untuk Lustig.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <span class="brand">ToonQu</span>
+        <p>Kisah nyata yang aneh, diceritakan dengan kartun. Video baru setiap minggu.</p>
+      </div>
+    </footer>
+
+    <script>
+      var VIDEOS = [
+        {
+          src: "microwave.mp4", poster: "poster-microwave.jpg",
+          num: "Video 01 — 1945 • Massachusetts",
+          title: "Penemu Microwave Cuma Dibayar $2?!",
+          desc: "Permen di saku Percy Spencer meleleh sendiri di lab radar tahun 1945. Dari situ lahir microwave pertama — tingginya hampir 2 meter, beratnya 340 kilo. Dan Spencer cuma dibayar dua dolar.",
+          chips: ["⏱ 0:32", "👁 1,3 rb penonton", "Tokoh: Percy Spencer"]
+        },
+        {
+          src: "eiffel.mp4", poster: "poster-eiffel.jpg",
+          num: "Video 02 — 1925 • Paris",
+          title: "Seorang Pria Menjual Menara Eiffel",
+          desc: "Victor Lustig menyamar jadi pejabat pemerintah dan menawarkan 7.000 ton besi Menara Eiffel ke lima pedagang besi tua — diam-diam, katanya. Yang dijual sebenarnya bukan menaranya, tapi kepercayaan korbannya.",
+          chips: ["⏱ 1:02", "👁 1,2 rb penonton", "Tokoh: Victor Lustig"]
+        },
+        {
+          src: "petir.mp4", poster: "poster-petir.jpg",
+          num: "Video 03 — 1942–1977 • Virginia",
+          title: "Pria yang Disambar Petir 7 Kali",
+          desc: "Roy Sullivan, penjaga taman nasional di Virginia, disambar petir tujuh kali dari tahun 1942 sampai 1977 — dan selamat semua. Ia meninggal tahun 1983, bukan karena petir, tapi karena patah hati.",
+          chips: ["⏱ 1:04", "👁 1,0 rb penonton", "Tokoh: Roy Sullivan"]
+        },
+        {
+          src: "radio.mp4", poster: "poster-radio.jpg",
+          num: "Video 04 — 1938 • Amerika Serikat",
+          title: "Siaran Radio yang Bikin Satu Negara Panik",
+          desc: "Malam 30 Oktober 1938, Orson Welles menyiarkan drama War of the Worlds di radio CBS seperti berita darurat sungguhan. Banyak pendengar mengira Mars benar-benar menyerang Bumi — padahal sejarawan masih memperdebatkan seberapa besar paniknya.",
+          chips: ["⏱ 1:02", "Video ke-4 ToonQu", "Tokoh: Orson Welles"]
+        }
+      ];
+
+      var player = document.getElementById("player");
+      var fallback = document.getElementById("videoFallback");
+      var items = Array.prototype.slice.call(document.querySelectorAll(".pl-item"));
+      var current = 0;
+
+      function selectVideo(i, autoplay) {
+        current = i;
+        var v = VIDEOS[i];
+        document.getElementById("nowNum").textContent = v.num;
+        document.getElementById("nowTitle").textContent = v.title;
+        document.getElementById("nowDesc").textContent = v.desc;
+        var chips = document.getElementById("nowChips");
+        chips.innerHTML = "";
+        v.chips.forEach(function (c, idx) {
+          var s = document.createElement("span");
+          s.className = "chip" + (idx === 0 ? " solid" : "");
+          s.textContent = c;
+          chips.appendChild(s);
+        });
+        items.forEach(function (el, idx) {
+          el.classList.toggle("active", idx === i);
+          el.setAttribute("aria-pressed", idx === i ? "true" : "false");
+        });
+        fallback.style.display = "none";
+        player.poster = v.poster;
+        if (player.getAttribute("src") !== v.src) { player.src = v.src; player.load(); }
+        if (autoplay) {
+          var p = player.play();
+          if (p && p.catch) { p.catch(function () { /* autoplay diblokir: penonton bisa menekan play */ }); }
+        }
+      }
+
+      items.forEach(function (el) {
+        el.addEventListener("click", function () { selectVideo(parseInt(el.getAttribute("data-video"), 10), true); });
+      });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-watch]"), function (btn) {
+        btn.addEventListener("click", function () {
+          selectVideo(parseInt(btn.getAttribute("data-watch"), 10), true);
+          document.getElementById("tonton").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+      player.addEventListener("error", function () { fallback.style.display = "block"; }, true);
+      player.addEventListener("ended", function () {
+        var next = (current + 1) % VIDEOS.length;
+        selectVideo(next, true);
+      });
+    </script>
+  </body>
+</html>
